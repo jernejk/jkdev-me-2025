@@ -20,7 +20,7 @@ export default function Now() {
 
       <div className="prose dark:prose-invert max-w-none">
         <p>
-          <em>Last updated: November 27, 2026</em>
+          <em>Last updated: December 5, 2026</em>
         </p>
 
         <h2>Current Focus</h2>
@@ -94,22 +94,18 @@ export default function Now() {
         </figure>
 
         <h2>Upcoming Events</h2>
-        <ul>
-          <li>
-            <a href="https://www.dddbrisbane.com">DDD Brisbane 2026</a> —{' '}
-            <em>The Case of the Innocent LINQ Query: An EF Core Performance Investigation</em>{' '}
-            (December 5, 2026) at QUT Gardens Point. The LINQ query looks fine and the SQL is fast,
-            yet the page is still slow: following one request end to end to catch N+1 queries,
-            row-multiplying Includes, over-fetching and missing indexes.
-          </li>
-        </ul>
         <p>
-          For future speaking invitations and user-group sessions,{' '}
+          Nothing locked in right now. For future speaking invitations and user-group sessions,{' '}
           <a href="https://www.linkedin.com/in/jernejkavka/">get in touch</a>.
         </p>
 
         <h2>Recent</h2>
         <ul>
+          <li>
+            <a href="https://www.dddbrisbane.com">DDD Brisbane 2026</a> —{' '}
+            <em>The Case of the Innocent LINQ Query: An EF Core Performance Investigation</em>{' '}
+            (December 5, 2026) in the Blue Room. Gave it and it went down well.
+          </li>
           <li>
             <a href="https://www.meetup.com/ai-builders-brisbane-ai-experts-engineers-ai-agents/events/317445928/">
               Global AI Nights with .NET Bootcamp

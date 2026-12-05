@@ -33,10 +33,10 @@
       "events": [
         {
           "eventName": "DDD Brisbane 2026",
-          "location": "QUT Gardens Point, Brisbane, QLD, Australia",
+          "location": "Blue Room (S403), QUT Gardens Point, Brisbane, QLD, Australia",
           "date": "2026-12-05",
           "url": "https://www.dddbrisbane.com",
-          "status": "upcoming",
+          "status": "past",
           "role": "speaker"
         }
       ],
