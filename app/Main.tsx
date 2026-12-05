@@ -142,22 +142,37 @@ export default function Home({ posts, upcomingTalk }) {
           <div className="rounded-xl border border-gray-200/90 bg-white/95 p-4 shadow-sm dark:border-cyan-500/35 dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 dark:shadow-[0_12px_30px_rgba(8,145,178,0.18)]">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-xl font-bold tracking-tight text-gray-900 dark:text-cyan-100">
-                {upcomingHeading}
+                {upcomingTalk ? upcomingHeading : 'Next mission'}
               </h2>
               <Link
-                href="/speaking"
+                href={upcomingTalk ? '/speaking' : '/projects/christmas-waaagh'}
                 className="text-xs font-semibold text-cyan-700 hover:text-cyan-600 dark:text-cyan-300 dark:hover:text-cyan-200"
-                aria-label="See all speaking events"
+                aria-label={
+                  upcomingTalk ? 'See all speaking events' : 'Christmas Ork painting project'
+                }
               >
-                All talks
+                {upcomingTalk ? 'All talks' : 'The project'}
               </Link>
             </div>
             {upcomingTalk ? (
               <UpcomingTalkCard talk={upcomingTalk} compact />
             ) : (
-              <div className="rounded-lg border border-dashed border-cyan-300/70 bg-cyan-50/60 p-4 text-sm text-cyan-900 dark:border-cyan-400/40 dark:bg-transparent dark:text-slate-300">
-                No upcoming talks listed right now.
-              </div>
+              <Link
+                href="/projects/christmas-waaagh"
+                className="block overflow-hidden rounded-lg border border-cyan-600/30 bg-gradient-to-br from-white to-cyan-50/40 transition-colors hover:border-cyan-400 dark:border-cyan-400/30 dark:from-slate-900 dark:to-slate-950"
+              >
+                <Image
+                  src="/static/images/projects/christmas-waaagh.svg"
+                  alt="A green Ork in a red hat standing in the snow under a string of lights"
+                  width={544}
+                  height={306}
+                  unoptimized
+                  className="h-auto w-full"
+                />
+                <p className="p-3 text-sm leading-6 text-gray-800 dark:text-slate-200">
+                  A squad of festive Orkz on the painting bench.
+                </p>
+              </Link>
             )}
           </div>
 
