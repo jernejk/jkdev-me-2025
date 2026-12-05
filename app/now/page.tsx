@@ -104,7 +104,8 @@ export default function Now() {
           <li>
             <a href="https://www.dddbrisbane.com">DDD Brisbane 2026</a> —{' '}
             <em>The Case of the Innocent LINQ Query: An EF Core Performance Investigation</em>{' '}
-            (December 5, 2026) in the Blue Room. Gave it and it went down well.
+            (December 5, 2026) in the Blue Room. It went down well.{' '}
+            <a href="https://ddd-bne-2026-ef-core.surge.sh/?res=1920x1080">Slides</a>.
           </li>
           <li>
             <a href="https://www.meetup.com/ai-builders-brisbane-ai-experts-engineers-ai-agents/events/317445928/">
