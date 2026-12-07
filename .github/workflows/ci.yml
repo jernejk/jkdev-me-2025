@@ -12,7 +12,8 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 26.04. Playwright 1.59 has no Chromium build for it.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,14 +33,15 @@ jobs:
       - name: Unit tests
         run: yarn test:unit
 
-      - name: Production build
-        run: yarn build
-
       - name: Install Playwright Chromium
         run: yarn playwright install --with-deps chromium
 
       - name: Playwright
         run: yarn playwright test tests/e2e e2e/capture-major-pages.spec.ts
+
+      # Playwright starts next dev, which clears .next. Build after it so next start still has a production build.
+      - name: Production build
+        run: yarn build
 
       - name: Accessibility
         run: |
