@@ -23,7 +23,9 @@ const MVP_PATH = path.join(TALKS_DIR, 'mvp-contributions.json')
 const LEGACY_PATH = path.join(TALKS_DIR, 'jkdev-legacy.json')
 const SESSIONIZE_PATH = path.join(TALKS_DIR, 'sessionize.json')
 const MANUAL_PATH = path.join(TALKS_DIR, 'manual-talks.json')
-const OUTPUT_PATH = path.join(__dirname, '../data/speakingData.json')
+const OUTPUT_PATH = process.env.SPEAKING_OUTPUT
+  ? path.resolve(process.env.SPEAKING_OUTPUT)
+  : path.join(__dirname, '../data/speakingData.json')
 
 console.log('🔄 Merging speaking data from multiple sources...\n')
 
