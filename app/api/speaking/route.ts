@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import speakingData from '@/data/speakingData.json'
+import { loadSpeakingTalks } from '@/lib/talks'
 
 export const dynamic = 'force-static'
 
@@ -23,12 +23,12 @@ interface SpeakingTalk {
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
-  const status = searchParams.get('status') // 'upcoming' or 'past'
+  const status = searchParams.get('status')
   const limit = searchParams.get('limit')
 
-  let talks = speakingData.talks as SpeakingTalk[]
+  const allTalks = loadSpeakingTalks() as SpeakingTalk[]
+  let talks = allTalks
 
-  // Filter by status if provided
   if (status === 'upcoming') {
     talks = talks.filter((talk) => talk.events.some((event) => event.status === 'upcoming'))
   } else if (status === 'past') {
@@ -38,12 +38,10 @@ export async function GET(request: Request) {
   const latestEventTime = (talk: SpeakingTalk) =>
     Math.max(...talk.events.map((event) => new Date(event.date || 0).getTime()))
 
-  // Sort talks by most recent event date
   const sortedTalks = [...talks].sort((a, b) => {
     return latestEventTime(b) - latestEventTime(a)
   })
 
-  // Limit results if specified
   const result = limit ? sortedTalks.slice(0, parseInt(limit)) : sortedTalks
 
   const entries = result
@@ -71,6 +69,6 @@ export async function GET(request: Request) {
     entries,
     count: result.length,
     entryCount: entries.length,
-    total: speakingData.talks.length,
+    total: allTalks.length,
   })
 }

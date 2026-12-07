@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { findNextUpcomingTalk } from '../../lib/talks'
+import { findNextUpcomingTalk, isUpcomingEvent, loadSpeakingTalks } from '../../lib/talks'
 
 type Talk = Parameters<typeof findNextUpcomingTalk>[0][number]
 
@@ -84,6 +84,43 @@ test('findNextUpcomingTalk returns the earliest upcoming event when multiple can
   const result = findNextUpcomingTalk([farFuture, nearFuture])
   assert.ok(result)
   assert.equal(result!.event.date, tomorrowBrisbane)
+})
+
+const dddDelivered = {
+  id: 'manual-ddd-brisbane-2026-innocent-linq-query',
+  title: 'The Case of the Innocent LINQ Query',
+  description: '',
+  type: 'talk',
+  groupName: null,
+  tags: [],
+  videoUrl: null,
+  slidesUrl: null,
+  githubUrl: null,
+  conferenceUrl: null,
+  events: [
+    {
+      eventName: 'DDD Brisbane 2026',
+      date: '2026-12-05',
+      status: 'upcoming',
+    },
+  ],
+}
+
+const dayOfDdd = new Date('2026-12-05T01:00:00.000Z')
+const dayAfterDdd = new Date('2026-12-06T02:00:00.000Z')
+
+test('a talk dated 2026-12-05 with status upcoming is past the next Brisbane day', () => {
+  assert.equal(isUpcomingEvent(dddDelivered.events[0], dayOfDdd), true)
+  assert.equal(isUpcomingEvent(dddDelivered.events[0], dayAfterDdd), false)
+  const loaded = loadSpeakingTalks(dayAfterDdd, [dddDelivered])
+  assert.equal(loaded[0].events[0].status, 'past')
+})
+
+test('an explicit past status stays past on the event day', () => {
+  const event = { ...dddDelivered.events[0], status: 'past' }
+  assert.equal(isUpcomingEvent(event, dayOfDdd), false)
+  const loaded = loadSpeakingTalks(dayOfDdd, [{ ...dddDelivered, events: [event] }])
+  assert.equal(loaded[0].events[0].status, 'past')
 })
 
 test('findNextUpcomingTalk returns null when no events have dates', () => {
