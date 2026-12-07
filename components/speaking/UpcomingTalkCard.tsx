@@ -1,5 +1,6 @@
 import Link from '@/components/Link'
 import Image from 'next/image'
+import { talkFaviconUrl } from '@/lib/talk-icons'
 import { formatDate } from 'pliny/utils/formatDate'
 
 interface Talk {
@@ -27,31 +28,7 @@ export default function UpcomingTalkCard({ talk, compact = false }: UpcomingTalk
 
   if (!event) return null
 
-  // Determine best URL for favicon (prefer conferenceUrl, skip generic platforms)
-  const getBestUrlForIcon = () => {
-    const isGenericPlatform = (url: string) =>
-      url && /eventbrite|sessionize\.com|youtube\.com|youtu\.be|github\.com|meetu\.ps/i.test(url)
-
-    if (conferenceUrl && !isGenericPlatform(conferenceUrl)) return conferenceUrl
-    if (event.url && !isGenericPlatform(event.url)) return event.url
-    return null
-  }
-
-  const iconUrl = getBestUrlForIcon()
-
-  // Helper to get domain from URL
-  const getDomain = (url: string) => {
-    try {
-      return new URL(url).hostname
-    } catch (e) {
-      return ''
-    }
-  }
-
-  const eventDomain = iconUrl ? getDomain(iconUrl) : ''
-  const faviconUrl = eventDomain
-    ? `https://www.google.com/s2/favicons?domain=${eventDomain}&sz=64`
-    : null
+  const faviconUrl = talkFaviconUrl(conferenceUrl, event.url)
 
   return (
     <div
