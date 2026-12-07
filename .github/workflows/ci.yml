@@ -44,6 +44,10 @@ jobs:
         run: yarn build
 
       - name: Accessibility
+        env:
+          SEO_SITE: http://127.0.0.1:4321
+          # GitHub's Ubuntu image blocks the user namespaces Puppeteer's Chromium sandbox needs.
+          PUPPETEER_DANGEROUS_NO_SANDBOX: 'true'
         run: |
           set -euo pipefail
           yarn serve -p 4321 &
@@ -61,5 +65,5 @@ jobs:
             kill "$server_pid" || true
             exit 1
           fi
-          SEO_SITE=http://127.0.0.1:4321 yarn audit:a11y
+          yarn audit:a11y
           kill "$server_pid" || true
