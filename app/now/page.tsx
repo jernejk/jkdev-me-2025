@@ -20,7 +20,7 @@ export default function Now() {
 
       <div className="prose dark:prose-invert max-w-none">
         <p>
-          <em>Last updated: December 5, 2026</em>
+          <em>Last updated: December 10, 2026</em>
         </p>
 
         <h2>Current Focus</h2>
@@ -33,7 +33,9 @@ export default function Now() {
           <li>
             Opened <a href="https://jernejk.github.io/jk-arcade/">JK&apos;s Arcade</a>: the small
             browser games I build with AI coding tools, in one app you can install on your phone.
-            Newest are Piece by Pixel and Tumbleverse. Builds are on{' '}
+            Newest is{' '}
+            <a href="https://jernejk.github.io/jk-arcade/squash-merge/">Squash &amp; Merge</a>, a
+            merge-queue colour sort where four PRs of a label squash into one commit. Builds are on{' '}
             <a href="https://github.com/jernejk/jk-arcade">GitHub</a>.
           </li>
           <li>
@@ -87,8 +89,8 @@ export default function Now() {
             </a>
           </div>
           <figcaption>
-            The two newest games: Piece by Pixel, rebuilding a pixel-art harbour on the Master tier,
-            and Tumbleverse, a physics toy with five modes. Both play in the{' '}
+            Two of the games: Piece by Pixel, rebuilding a pixel-art harbour on the Master tier, and
+            Tumbleverse, a physics toy with five modes. Both play in the{' '}
             <a href="https://jernejk.github.io/jk-arcade/">live arcade</a>.
           </figcaption>
         </figure>
