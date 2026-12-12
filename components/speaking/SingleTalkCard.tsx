@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from '@/components/Link'
 import Image from 'next/image'
+import { talkFaviconUrl } from '@/lib/talk-icons'
 
 interface Event {
   eventName: string
@@ -62,31 +63,7 @@ export default function SingleTalkCard({
   const roleLabel =
     event.role && event.role !== 'speaker' ? (ROLE_LABELS[event.role] ?? event.role) : null
 
-  // Get domain for favicon
-  const getDomain = (url: string) => {
-    try {
-      const domain = new URL(url).hostname
-      return domain
-    } catch (e) {
-      return ''
-    }
-  }
-
-  // Determine best URL for favicon (prefer conferenceUrl, skip generic platforms)
-  const getBestUrlForIcon = () => {
-    const isGenericPlatform = (url: string) =>
-      url && /eventbrite|sessionize\.com|youtube\.com|youtu\.be|github\.com|meetu\.ps/i.test(url)
-
-    if (conferenceUrl && !isGenericPlatform(conferenceUrl)) return conferenceUrl
-    if (event.url && !isGenericPlatform(event.url)) return event.url
-    return null
-  }
-
-  const iconUrl = getBestUrlForIcon()
-  const eventDomain = iconUrl ? getDomain(iconUrl) : ''
-  const faviconUrl = eventDomain
-    ? `https://www.google.com/s2/favicons?domain=${eventDomain}&sz=64`
-    : null
+  const faviconUrl = talkFaviconUrl(conferenceUrl, event.url)
 
   return (
     <div className="group hover:border-primary-500 dark:hover:border-primary-400 relative overflow-hidden rounded-lg border border-gray-200 bg-white p-4 transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-900">
