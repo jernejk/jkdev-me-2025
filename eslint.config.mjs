@@ -65,6 +65,24 @@ export default [
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-var-requires': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@/data/speakingData.json',
+              message:
+                'Import loadSpeakingTalks from @/lib/talks. It derives upcoming and past from the Brisbane date, and an explicit past status still wins on the day of the event.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['lib/talks.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
     },
   },
 ]
