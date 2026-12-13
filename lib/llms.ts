@@ -1,6 +1,6 @@
 import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
-import speakingData from '@/data/speakingData.json'
+import { loadSpeakingTalks } from '@/lib/talks'
 
 const MAX_RECENT_POSTS = 20
 const MAX_EXCERPT_LENGTH = 900
@@ -15,22 +15,6 @@ type LlmPost = {
   tldr: string
   tags: string[]
   excerpt: string
-}
-
-type TalkEvent = {
-  eventName: string
-  location?: string
-  date?: string
-  url?: string
-  status?: string
-}
-
-type Talk = {
-  title: string
-  description?: string
-  tags?: string[]
-  conferenceUrl?: string | null
-  events: TalkEvent[]
 }
 
 function normalizeWhitespace(value: string): string {
@@ -74,9 +58,7 @@ function toAbsoluteUrl(path: string): string {
 }
 
 function getTalkEvents() {
-  const talks = speakingData.talks as Talk[]
-  const today = new Date()
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()
+  const talks = loadSpeakingTalks()
 
   const flattened = talks.flatMap((talk) =>
     (talk.events || [])
@@ -91,8 +73,7 @@ function getTalkEvents() {
           url,
           tags: talk.tags || [],
           description: normalizeWhitespace(talk.description || ''),
-          isUpcoming:
-            event.status === 'upcoming' || new Date(event.date as string).getTime() >= todayStart,
+          isUpcoming: event.status === 'upcoming',
         }
       })
   )
