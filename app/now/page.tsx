@@ -20,7 +20,7 @@ export default function Now() {
 
       <div className="prose dark:prose-invert max-w-none">
         <p>
-          <em>Last updated: December 10, 2026</em>
+          <em>Last updated: December 28, 2026</em>
         </p>
 
         <h2>Current Focus</h2>
@@ -33,9 +33,9 @@ export default function Now() {
           <li>
             Opened <a href="https://jernejk.github.io/jk-arcade/">JK&apos;s Arcade</a>: the small
             browser games I build with AI coding tools, in one app you can install on your phone.
-            Newest is{' '}
-            <a href="https://jernejk.github.io/jk-arcade/squash-merge/">Squash &amp; Merge</a>, a
-            merge-queue colour sort where four PRs of a label squash into one commit. Builds are on{' '}
+            The newest game is <a href="https://looplings.surge.sh/">Looplings</a>. Merge tiny AIs
+            and send them through musical gates on 48 circuits, from cat ears to a figure eight.
+            Builds are on{' '}
             <a href="https://github.com/jernejk/jk-arcade">GitHub</a>.
           </li>
           <li>
