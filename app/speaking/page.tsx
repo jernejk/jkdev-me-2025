@@ -1,7 +1,7 @@
 import UpcomingTalkCard from '@/components/speaking/UpcomingTalkCard'
 import SingleTalkCard from '@/components/speaking/SingleTalkCard'
 import GroupedTalkCard from '@/components/speaking/GroupedTalkCard'
-import speakingData from '@/data/speakingData.json'
+import { loadSpeakingTalks } from '@/lib/talks'
 import { genPageMetadata } from 'app/seo'
 
 interface Event {
@@ -46,12 +46,11 @@ export const metadata = genPageMetadata({
 })
 
 export default function Speaking() {
-  const talks = (speakingData.talks as Talk[]).sort(
+  const talks = (loadSpeakingTalks() as Talk[]).sort(
     (a, b) =>
       new Date(b.events[0]?.date || 0).getTime() - new Date(a.events[0]?.date || 0).getTime()
   )
 
-  // Separate upcoming and past talks
   const upcomingTalks: Talk[] = []
   const pastTalks: Talk[] = []
 
@@ -60,7 +59,6 @@ export default function Speaking() {
     const pastEvents = talk.events.filter((event) => event.status === 'past')
 
     if (upcomingEvents.length > 0) {
-      // Create a new talk object for each upcoming event to display individually
       upcomingEvents.forEach((event) => {
         upcomingTalks.push({
           ...talk,
@@ -95,7 +93,6 @@ export default function Speaking() {
     return acc
   }, {})
 
-  // Sort years descending.
   const sortedYears = Object.keys(groupedPastTalks).sort((a, b) => Number(b) - Number(a))
   const speakingEventsJsonLd = talks
     .flatMap((talk) =>
@@ -189,7 +186,6 @@ export default function Speaking() {
                   </h3>
                   <div className="mx-auto flex max-w-4xl flex-col gap-6">
                     {groupedPastTalks[year].map((talk) => {
-                      // If there's a group name and multiple events, use GroupedTalkCard
                       if (talk.groupName && talk.events.length > 1) {
                         return (
                           <article key={talk.title} aria-label={talk.title}>
@@ -208,7 +204,6 @@ export default function Speaking() {
                         )
                       }
 
-                      // Otherwise use SingleTalkCard
                       const event = talk.events[0]
                       return (
                         <article key={talk.title} aria-label={talk.title}>
