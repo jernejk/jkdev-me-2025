@@ -14,6 +14,9 @@ import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
 
+const isRecapPreview = (post: Blog) =>
+  post.draft && post.slug === 'retrospective-2026' && process.env.VERCEL_ENV === 'preview'
+
 const defaultLayout = 'PostLayout'
 const layouts = {
   PostSimple,
@@ -36,6 +39,10 @@ export async function generateMetadata(props: {
     return
   }
 
+  if (post.draft && !isRecapPreview(post)) {
+    return
+  }
+
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   const authors = authorDetails.map((author) => author.name)
@@ -52,6 +59,7 @@ export async function generateMetadata(props: {
   return {
     title: post.title,
     description: post.summary,
+    ...(post.draft && { robots: { index: false, follow: false } }),
     openGraph: {
       title: post.title,
       description: post.summary,
@@ -83,13 +91,13 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
   // Filter out drafts in production
   const sortedCoreContents = allCoreContent(sortPosts(allBlogs))
   const postIndex = sortedCoreContents.findIndex((p) => p.slug === slug)
-  if (postIndex === -1) {
+  const post = allBlogs.find((p) => p.slug === slug)
+  if (!post || (post.draft ? !isRecapPreview(post) : postIndex === -1)) {
     return notFound()
   }
 
-  const prev = sortedCoreContents[postIndex + 1]
-  const next = sortedCoreContents[postIndex - 1]
-  const post = allBlogs.find((p) => p.slug === slug) as Blog
+  const prev = post.draft ? undefined : sortedCoreContents[postIndex + 1]
+  const next = post.draft ? undefined : sortedCoreContents[postIndex - 1]
   const authorList = post?.authors || ['default']
   const authorDetails = authorList.map((author) => {
     const authorResults = allAuthors.find((p) => p.slug === author)
