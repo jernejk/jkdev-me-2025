@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from '@/components/Link'
 import Image from 'next/image'
+import { faviconUrlFor } from '@/lib/talk-icons'
 
 interface Event {
   eventName: string
@@ -53,16 +54,6 @@ export default function GroupedTalkCard({
   const sortedEvents = [...events].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   )
-
-  // Get domain for favicon
-  const getDomain = (url: string) => {
-    try {
-      const domain = new URL(url).hostname
-      return domain
-    } catch (e) {
-      return ''
-    }
-  }
 
   return (
     <div className="group hover:border-primary-500 dark:hover:border-primary-400 relative overflow-hidden rounded-lg border border-gray-200 bg-white p-4 transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-900">
@@ -122,10 +113,7 @@ export default function GroupedTalkCard({
           {/* Events List */}
           <div className="mb-4 space-y-2 rounded-md bg-gray-50 p-3 dark:bg-gray-800/50">
             {sortedEvents.map((event, index) => {
-              const eventDomain = event.url ? getDomain(event.url) : ''
-              const faviconUrl = eventDomain
-                ? `https://www.google.com/s2/favicons?domain=${eventDomain}&sz=32`
-                : null
+              const faviconUrl = faviconUrlFor(event.url, 32)
 
               return (
                 <div key={index} className="flex items-center gap-2 text-sm">
